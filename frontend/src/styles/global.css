@@ -1,0 +1,147 @@
+/**
+ * Global Styles - UNL Institutional Design System
+ * Reset y estilos base para la aplicación UniShort QR
+ */
+
+/* CSS Custom Properties for UNL Colors */
+:root {
+  --unl-blue: #004c7b;
+  --unl-blue-dark: #003d62;
+  --unl-blue-light: #e0f2fe;
+  --unl-red: #bf0811;
+  --unl-red-dark: #991b1b;
+  --unl-red-light: #fee2e2;
+  --unl-green: #418e3a;
+  --unl-green-dark: #065f46;
+  --unl-green-light: #d1fae5;
+  --unl-neutral: #f8fafc;
+  --unl-white: #ffffff;
+  --unl-text-primary: #1e293b;
+  --unl-text-secondary: #475569;
+  --unl-text-muted: #64748b;
+  --unl-border: #e2e8f0;
+  --unl-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --unl-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --unl-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --unl-radius-sm: 4px;
+  --unl-radius-md: 8px;
+  --unl-radius-lg: 12px;
+  --unl-transition: 0.2s ease;
+}
+
+/* Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--unl-text-primary);
+  background-color: var(--unl-neutral);
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Focus visible for accessibility */
+:focus-visible {
+  outline: 3px solid var(--unl-blue);
+  outline-offset: 2px;
+}
+
+/* Remove outline for mouse users */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Selection */
+::selection {
+  background-color: var(--unl-blue);
+  color: white;
+}
+
+/* Links */
+a {
+  color: var(--unl-blue);
+  text-decoration: none;
+  transition: color var(--unl-transition);
+}
+
+a:hover {
+  color: var(--unl-blue-dark);
+  text-decoration: underline;
+}
+
+/* Buttons base */
+button {
+  font-family: inherit;
+}
+
+/* Inputs base */
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--unl-neutral);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--unl-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--unl-text-muted);
+}
+
+/* Utility classes */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
