@@ -1,0 +1,47 @@
+/**
+ * LinkForm Styles - Feature F01
+ * Formulario específico para creación de enlaces
+ */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.buttonGroup {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 640px) {
+  .buttonGroup {
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+
+  .buttonGroup :global(.button) {
+    width: 100%;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .form,
+  .formGroup,
+  .buttonGroup {
+    transition: none;
+  }
+}

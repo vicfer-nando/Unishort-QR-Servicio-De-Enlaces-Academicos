@@ -1,0 +1,124 @@
+/**
+ * Spinner Styles - UNL Design System
+ * SVG animado, respeta prefers-reduced-motion
+ */
+
+.spinner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--unl-blue);
+  flex-shrink: 0;
+}
+
+.svg {
+  display: block;
+  animation: rotate 1s linear infinite;
+}
+
+.circle {
+  /* Círculo de fondo estático */
+}
+
+.path {
+  /* Arco animado */
+  stroke-dasharray: 62.83; /* 2 * PI * 10 */
+  stroke-dashoffset: 0;
+  animation: dash 1.5s ease-in-out infinite;
+}
+
+@keyframes rotate {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dash {
+  0% {
+    stroke-dasharray: 1, 200;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dasharray: 89, 200;
+    stroke-dashoffset: -35;
+  }
+  100% {
+    stroke-dasharray: 89, 200;
+    stroke-dashoffset: -124;
+  }
+}
+
+/* ============================================
+   TAMAÑOS
+   ============================================ */
+
+.sm {
+  width: 16px;
+  height: 16px;
+}
+
+.md {
+  width: 24px;
+  height: 24px;
+}
+
+.lg {
+  width: 48px;
+  height: 48px;
+}
+
+/* ============================================
+   COLORES
+   ============================================ */
+
+.primary {
+  color: var(--unl-blue);
+}
+
+.white {
+  color: white;
+}
+
+/* ============================================
+   ACCESIBILIDAD
+   ============================================ */
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Reduced motion - desactivar animaciones */
+@media (prefers-reduced-motion: reduce) {
+  .svg,
+  .path {
+    animation: none;
+  }
+
+  .path {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* High contrast */
+@media (forced-colors: active) {
+  .primary {
+    color: CanvasText;
+  }
+
+  .white {
+    color: Canvas;
+  }
+
+  .circle {
+    stroke: currentColor;
+  }
+}

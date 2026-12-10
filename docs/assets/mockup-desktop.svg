@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1440" height="900" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="desktop-title desktop-desc">
+  <title id="desktop-title">Mockup Desktop - UniShort QR - Flujo F01</title>
+  <desc id="desktop-desc">Prototipo visual de escritorio (1440px) mostrando dos estados conectados: Formulario inicial (izquierda) y Estado de Éxito con QR (derecha). Incluye vista de error por alias duplicado (409) en la parte inferior.</desc>
+  
+  <!-- Definiciones de estilos y gradientes -->
+  <defs>
+    <!-- Gradiente header azul UNL -->
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#004C7B"/>
+      <stop offset="100%" style="stop-color:#003D62"/>
+    </linearGradient>
+    
+    <!-- Gradiente botón primario -->
+    <linearGradient id="btnPrimaryGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#004C7B"/>
+      <stop offset="100%" style="stop-color:#003D62"/>
+    </linearGradient>
+    
+    <!-- Gradiente éxito -->
+    <linearGradient id="successGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ECFDF5"/>
+      <stop offset="100%" style="stop-color:#D1FAE5"/>
+    </linearGradient>
+    
+    <!-- Gradiente error -->
+    <linearGradient id="errorGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FEF2F2"/>
+      <stop offset="100%" style="stop-color:#FEE2E2"/>
+    </linearGradient>
+    
+    <!-- Gradiente advertencia -->
+    <linearGradient id="warningGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFFBEB"/>
+      <stop offset="100%" style="stop-color:#FEF3C7"/>
+    </linearGradient>
+    
+    <!-- Sombra -->
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.08"/>
+    </filter>
+    
+    <!-- Sombra tarjeta -->
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="8" flood-color="#000000" flood-opacity="0.08"/>
+      <feDropShadow dx="0" dy="1" stdDeviation="3" flood-color="#000000" flood-opacity="0.06"/>
+    </filter>
+    
+    <!-- Estilos CSS embebidos para interactividad simulada -->
+    <style type="text/css"><![CDATA[
+      .btn-primary { fill: url(#btnPrimaryGrad); cursor: pointer; transition: filter 0.2s; }
+      .btn-primary:hover { filter: brightness(0.9); }
+      .btn-secondary { fill: #F1F5F9; stroke: #E2E8F0; stroke-width: 2; cursor: pointer; transition: fill 0.2s; }
+      .btn-secondary:hover { fill: #E2E8F0; }
+      .input-field { fill: white; stroke: #E2E8F0; stroke-width: 2; transition: stroke 0.2s, filter 0.2s; }
+      .input-field:focus { stroke: #004C7B; filter: drop-shadow(0 0 0 3px rgba(0,76,123,0.15)); }
+      .input-error { stroke: #BF0811; }
+      .link-text { fill: #004C7B; text-decoration: underline; cursor: pointer; }
+      .link-text:hover { fill: #003D62; }
+      .copy-btn { fill: #004C7B; cursor: pointer; transition: fill 0.2s, transform 0.1s; }
+      .copy-btn:hover { fill: #003D62; transform: scale(1.05); }
+      .badge-active { fill: #ECFDF5; stroke: #418E3A; }
+      .qr-pattern { fill: #1E293B; }
+    ]]></style>
+  </defs>
+  
+  <!-- Fondo página -->
+  <rect width="1440" height="900" fill="#F8FAFC"/>
+  
+  <!-- ============================================================
+       ESTADO 1: FORMULARIO INICIAL (IZQUIERDA)
+       ============================================================ -->
+  <g id="state-form" transform="translate(80, 40)">
+    <!-- Header -->
+    <rect x="0" y="0" width="1280" height="160" fill="url(#headerGrad)" rx="0 0 0 0"/>
+    <text x="640" y="60" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="36" font-weight="700" fill="white" letter-spacing="-0.7">UniShort QR</text>
+    <text x="640" y="105" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="400" fill="white" opacity="0.9">Servicio institucional de enlaces cortos y códigos QR</text>
+    
+    <!-- Tarjeta Formulario -->
+    <g filter="url(#cardShadow)">
+      <rect x="320" y="200" width="640" height="560" rx="12" fill="white" stroke="#E2E8F0" stroke-width="1"/>
+    </g>
+    
+    <!-- Título sección -->
+    <text x="640" y="245" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="24" font-weight="600" fill="#004C7B">Crear enlace corto y código QR</text>
+    
+    <!-- Campo URL -->
+    <text x="360" y="300" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="500" fill="#334155">URL de destino <tspan fill="#BF0811">*</tspan></text>
+    <rect x="360" y="315" width="560" height="52" rx="8" class="input-field" id="url-input"/>
+    <text x="380" y="350" font-family="monospace" font-size="16" fill="#94A3B8">https://ejemplo.com/pagina-larga</text>
+    <text x="360" y="385" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#64748B">Debe iniciar con http:// o https://</text>
+    
+    <!-- Campo Fecha Expiración -->
+    <text x="360" y="415" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="500" fill="#334155">Fecha de expiración (opcional)</text>
+    <rect x="360" y="430" width="560" height="52" rx="8" class="input-field" id="date-input"/>
+    <text x="380" y="465" font-family="monospace" font-size="16" fill="#94A3B8">2026-12-31T23:59</text>
+    <text x="360" y="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#64748B">Formato ISO 8601 (ej. 2026-12-31T23:59)</text>
+    
+    <!-- Botones -->
+    <g transform="translate(360, 530)">
+      <!-- Botón Primario -->
+      <rect x="0" y="0" width="260" height="56" rx="8" class="btn-primary" id="btn-submit"/>
+      <text x="130" y="36" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="600" fill="white">Crear enlace corto y QR</text>
+      
+      <!-- Botón Secundario (oculto en estado inicial) -->
+      <rect x="280" y="0" width="180" height="56" rx="8" class="btn-secondary" id="btn-reset" opacity="0.3" pointer-events="none"/>
+      <text x="370" y="36" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="600" fill="#004C7B" opacity="0.3">Crear otro</text>
+    </g>
+  </g>
+  
+  <!-- ============================================================
+       ESTADO 2: ÉXITO CON QR (DERECHA)
+       ============================================================ -->
+  <g id="state-success" transform="translate(80, 40)" opacity="0.3">
+    <!-- Header (mismo) -->
+    <rect x="0" y="0" width="1280" height="160" fill="url(#headerGrad)"/>
+    <text x="640" y="60" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="36" font-weight="700" fill="white" letter-spacing="-0.7">UniShort QR</text>
+    <text x="640" y="105" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="400" fill="white" opacity="0.9">Servicio institucional de enlaces cortos y códigos QR</text>
+    
+    <!-- Tarjeta Éxito -->
+    <g filter="url(#cardShadow)">
+      <rect x="320" y="200" width="640" height="560" rx="12" fill="url(#successGrad)" stroke="#418E3A" stroke-width="2"/>
+    </g>
+    
+    <!-- Icono éxito -->
+    <circle cx="640" cy="250" r="24" fill="#418E3A"/>
+    <text x="640" y="258" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="24" font-weight="bold" fill="white">✓</text>
+    
+    <!-- Título éxito -->
+    <text x="640" y="295" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="600" fill="#065F46">Enlace creado exitosamente</text>
+    
+    <!-- URL Corta -->
+    <text x="360" y="335" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="600" fill="#065F46" letter-spacing="0.5" text-transform="uppercase">URL corta:</text>
+    <rect x="360" y="345" width="460" height="48" rx="6" fill="white" stroke="#D1D5DB" stroke-width="1"/>
+    <a xlink:href="https://unishort.unl.edu.ec/abc123" target="_blank" rel="noopener noreferrer">
+      <text x="380" y="376" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="500" class="link-text">https://unishort.unl.edu.ec/abc123</text>
+    </a>
+    <!-- Botón copiar -->
+    <g class="copy-btn" transform="translate(840, 344)" role="button" aria-label="Copiar URL corta al portapapeles">
+      <rect x="0" y="0" width="40" height="40" rx="6" fill="#004C7B"/>
+      <svg x="6" y="6" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+      </svg>
+    </g>
+    
+    <!-- URL Original -->
+    <text x="360" y="415" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="600" fill="#065F46" letter-spacing="0.5" text-transform="uppercase">URL original:</text>
+    <rect x="360" y="425" width="520" height="48" rx="6" fill="white" stroke="#D1D5DB" stroke-width="1"/>
+    <text x="380" y="456" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" fill="#475569">https://ejemplo.com/pagina-muy-larga/con/muchos/parametros</text>
+    
+    <!-- Expiración -->
+    <text x="360" y="495" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="600" fill="#065F46" letter-spacing="0.5" text-transform="uppercase">Expira:</text>
+    <text x="360" y="520" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="500" fill="#475569">31/12/2026, 23:59</text>
+    
+    <!-- QR Container -->
+    <line x1="360" y1="545" x2="880" y2="545" stroke="#A7F3D0" stroke-width="1"/>
+    <text x="360" y="575" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="600" fill="#065F46" letter-spacing="0.5" text-transform="uppercase">Código QR:</text>
+    
+    <!-- QR Code Visual (patrón simulado) -->
+    <g transform="translate(550, 590)">
+      <rect x="0" y="0" width="180" height="180" rx="8" fill="white" stroke="#D1D5DB" stroke-width="1"/>
+      <rect x="10" y="10" width="160" height="160" fill="white"/>
+      <!-- Patrón QR simulado -->
+      <g class="qr-pattern">
+        <!-- Finder patterns (esquinas) -->
+        <rect x="10" y="10" width="70" height="70" fill="none" stroke="#1E293B" stroke-width="6"/>
+        <rect x="20" y="20" width="50" height="50" fill="#1E293B"/>
+        <rect x="30" y="30" width="30" height="30" fill="white"/>
+        <rect x="36" y="36" width="18" height="18" fill="#1E293B"/>
+        
+        <rect x="100" y="10" width="70" height="70" fill="none" stroke="#1E293B" stroke-width="6"/>
+        <rect x="110" y="20" width="50" height="50" fill="#1E293B"/>
+        <rect x="120" y="30" width="30" height="30" fill="white"/>
+        <rect x="126" y="36" width="18" height="18" fill="#1E293B"/>
+        
+        <rect x="10" y="100" width="70" height="70" fill="none" stroke="#1E293B" stroke-width="6"/>
+        <rect x="20" y="110" width="50" height="50" fill="#1E293B"/>
+        <rect x="30" y="120" width="30" height="30" fill="white"/>
+        <rect x="36" y="126" width="18" height="18" fill="#1E293B"/>
+        
+        <!-- Data pattern simulado -->
+        <rect x="15" y="85" width="12" height="12" fill="#1E293B"/>
+        <rect x="35" y="85" width="12" height="12" fill="#1E293B"/>
+        <rect x="55" y="85" width="12" height="12" fill="#1E293B"/>
+        <rect x="75" y="85" width="12" height="12" fill="#1E293B"/>
+        <rect x="95" y="85" width="12" height="12" fill="#1E293B"/>
+        <rect x="115" y="85" width="12" height="12" fill="#1E293B"/>
+        <rect x="135" y="85" width="12" height="12" fill="#1E293B"/>
+        <rect x="155" y="85" width="12" height="12" fill="#1E293B"/>
+        
+        <rect x="15" y="105" width="12" height="12" fill="#1E293B"/>
+        <rect x="35" y="105" width="12" height="12" fill="#1E293B"/>
+        <rect x="55" y="105" width="12" height="12" fill="#1E293B"/>
+        <rect x="75" y="105" width="12" height="12" fill="#1E293B"/>
+        <rect x="95" y="105" width="12" height="12" fill="#1E293B"/>
+        <rect x="115" y="105" width="12" height="12" fill="#1E293B"/>
+        <rect x="135" y="105" width="12" height="12" fill="#1E293B"/>
+        <rect x="155" y="105" width="12" height="12" fill="#1E293B"/>
+      </g>
+    </g>
+    
+    <text x="640" y="790" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500" fill="#065F46">Escanea con tu dispositivo móvil</text>
+    
+    <!-- Badges estado -->
+    <g transform="translate(360, 810)">
+      <rect x="0" y="0" width="90" height="28" rx="14" class="badge-active"/>
+      <text x="45" y="19" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" fill="#065F46">Activo</text>
+      
+      <rect x="110" y="0" width="80" height="28" rx="14" fill="#F1F5F9" stroke="#E2E8F0"/>
+      <text x="150" y="19" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="500" fill="#475569">Clics: 0</text>
+      
+      <rect x="210" y="0" width="100" height="28" rx="14" fill="#F1F5F9" stroke="#E2E8F0"/>
+      <text x="260" y="19" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="500" fill="#475569">Código: abc123</text>
+    </g>
+    
+    <!-- Botón Crear otro -->
+    <g transform="translate(530, 855)">
+      <rect x="0" y="0" width="220" height="52" rx="8" class="btn-secondary" id="btn-new-link"/>
+      <text x="110" y="33" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="600" fill="#004C7B">Crear otro enlace</text>
+    </g>
+  </g>
+  
+  <!-- ============================================================
+       ESTADO 3: ERROR ALIAS DUPLICADO (409) - ABAJO
+       ============================================================ -->
+  <g id="state-error" transform="translate(80, 660)">
+    <text x="640" y="30" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="600" fill="#1E293B">Estado de Error: Alias Duplicado (HTTP 409)</text>
+    
+    <!-- Tarjeta Error -->
+    <g filter="url(#cardShadow)">
+      <rect x="320" y="50" width="640" height="220" rx="12" fill="url(#errorGrad)" stroke="#BF0811" stroke-width="2"/>
+    </g>
+    
+    <!-- Icono error -->
+    <circle cx="640" cy="90" r="24" fill="#BF0811"/>
+    <text x="640" y="98" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="24" font-weight="bold" fill="white">✕</text>
+    
+    <!-- Título error -->
+    <text x="640" y="130" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="600" fill="#991B1B">Error al crear el enlace</text>
+    
+    <!-- Mensaje -->
+    <text x="640" y="160" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" fill="#7F1D1D">El alias elegido ya existe. Intente con otro.</text>
+    
+    <!-- Detalles error -->
+    <g transform="translate(380, 180)">
+      <text x="0" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600" fill="#991B1B">Detalles del error:</text>
+      <text x="0" y="25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#991B1B">• <tspan font-weight="600">alias_collision</tspan>: El código corto generado colisiona con uno existente</text>
+      <text x="0" y="50" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#991B1B">• <tspan font-weight="600">field</tspan>: short_code (generado automáticamente)</text>
+    </g>
+    
+    <!-- Códigos comunes -->
+    <g transform="translate(380, 240)">
+      <text x="0" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" fill="#991B1B" letter-spacing="0.5" text-transform="uppercase">Códigos de error comunes:</text>
+      <text x="0" y="20" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#7F1D1D">400: Dominio inválido  |  409: Alias duplicado  |  422: Validación  |  429: Límite superado</text>
+    </g>
+  </g>
+  
+  <!-- Footer -->
+  <text x="720" y="880" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" fill="#64748B">Universidad Nacional de Loja — Desarrollo Basado en Plataformas — APE 007</text>
+  
+  <!-- Leyenda de estados -->
+  <g transform="translate(1100, 200)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">
+    <rect x="0" y="0" width="300" height="180" rx="8" fill="white" stroke="#E2E8F0" filter="url(#cardShadow)"/>
+    <text x="150" y="30" text-anchor="middle" font-weight="600" fill="#1E293B">Estados del Flujo F01</text>
+    
+    <g transform="translate(20, 50)">
+      <circle cx="8" cy="8" r="8" fill="#F59E0B"/>
+      <text x="25" y="13" font-size="12" fill="#92400E">Validación Local</text>
+    </g>
+    <g transform="translate(20, 80)">
+      <circle cx="8" cy="8" r="8" fill="#004C7B"/>
+      <text x="25" y="13" font-size="12" fill="#004C7B">Carga (Loading)</text>
+    </g>
+    <g transform="translate(20, 110)">
+      <circle cx="8" cy="8" r="8" fill="#418E3A"/>
+      <text x="25" y="13" font-size="12" fill="#065F46">Éxito (Success)</text>
+    </g>
+    <g transform="translate(20, 140)">
+      <circle cx="8" cy="8" r="8" fill="#BF0811"/>
+      <text x="25" y="13" font-size="12" fill="#991B1B">Error (409, 400, 422...)</text>
+    </g>
+  </g>
+</svg>

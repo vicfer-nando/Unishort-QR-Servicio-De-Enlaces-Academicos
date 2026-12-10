@@ -1,0 +1,206 @@
+/**
+ * Button Styles - UNL Design System
+ * Variantes: primary, secondary, destructive, ghost
+ * Tamaños: sm, md, lg
+ */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: none;
+  border-radius: var(--unl-radius-md);
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--unl-transition);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Focus visible global */
+.button:focus-visible {
+  outline: 3px solid var(--unl-blue);
+  outline-offset: 2px;
+}
+
+/* ============================================
+   VARIANTES
+   ============================================ */
+
+/* Primary - Azul UNL */
+.primary {
+  background: linear-gradient(135deg, var(--unl-blue) 0%, var(--unl-blue-dark) 100%);
+  color: white;
+  box-shadow: 0 2px 6px rgba(0, 76, 123, 0.3);
+}
+
+.primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--unl-blue-dark) 0%, #002f4d 100%);
+  box-shadow: 0 4px 12px rgba(0, 76, 123, 0.4);
+  transform: translateY(-1px);
+}
+
+.primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Secondary - Neutro con borde */
+.secondary {
+  background-color: var(--unl-neutral);
+  color: var(--unl-blue);
+  border: 2px solid var(--unl-border);
+}
+
+.secondary:hover:not(:disabled) {
+  background-color: var(--unl-border);
+  border-color: #cbd5e1;
+}
+
+/* Destructive - Rojo UNL */
+.destructive {
+  background: linear-gradient(135deg, var(--unl-red) 0%, var(--unl-red-dark) 100%);
+  color: white;
+  box-shadow: 0 2px 6px rgba(191, 8, 17, 0.3);
+}
+
+.destructive:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--unl-red-dark) 0%, #7f1d1d 100%);
+  box-shadow: 0 4px 12px rgba(191, 8, 17, 0.4);
+  transform: translateY(-1px);
+}
+
+.destructive:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Ghost - Transparente */
+.ghost {
+  background: transparent;
+  color: var(--unl-blue);
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+
+.ghost:hover:not(:disabled) {
+  background-color: var(--unl-blue-light);
+  border-radius: var(--unl-radius-md);
+}
+
+/* ============================================
+   TAMAÑOS
+   ============================================ */
+
+.sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  min-height: 40px;
+}
+
+.md {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  min-height: 48px;
+}
+
+.lg {
+  padding: 1rem 2rem;
+  font-size: 1.125rem;
+  min-height: 56px;
+}
+
+/* Full width */
+.fullWidth {
+  width: 100%;
+}
+
+/* ============================================
+   ESTADO DE CARGA
+   ============================================ */
+
+.loading {
+  position: relative;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.loading .loadingText {
+  opacity: 0.8;
+}
+
+.spinner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Tamaños del spinner según tamaño del botón */
+.sm .spinner {
+  width: 14px;
+  height: 14px;
+  border-width: 1.5px;
+}
+
+.lg .spinner {
+  width: 22px;
+  height: 22px;
+  border-width: 2.5px;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 640px) {
+  .fullWidth {
+    width: 100%;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+
+  .spinner {
+    animation: none;
+  }
+}
+
+/* High contrast */
+@media (forced-colors: active) {
+  .primary,
+  .destructive {
+    border: 2px solid;
+  }
+
+  .secondary {
+    border: 2px solid;
+  }
+
+  .ghost {
+    border: 1px solid transparent;
+  }
+
+  .ghost:hover:not(:disabled) {
+    border: 1px solid;
+    background-color: ButtonFace;
+  }
+}

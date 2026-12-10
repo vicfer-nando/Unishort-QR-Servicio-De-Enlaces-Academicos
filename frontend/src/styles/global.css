@@ -5,21 +5,28 @@
 
 /* CSS Custom Properties for UNL Colors */
 :root {
-  --unl-blue: #004c7b;
-  --unl-blue-dark: #003d62;
-  --unl-blue-light: #e0f2fe;
-  --unl-red: #bf0811;
-  --unl-red-dark: #991b1b;
-  --unl-red-light: #fee2e2;
-  --unl-green: #418e3a;
-  --unl-green-dark: #065f46;
-  --unl-green-light: #d1fae5;
-  --unl-neutral: #f8fafc;
-  --unl-white: #ffffff;
-  --unl-text-primary: #1e293b;
+  /* Colores Institucionales UNL */
+  --unl-blue: #004C7B;
+  --unl-blue-dark: #003D62;
+  --unl-blue-light: #E0F2FE;
+  --unl-red: #BF0811;
+  --unl-red-dark: #991B1B;
+  --unl-red-light: #FEF2F2;
+  --unl-green: #418E3A;
+  --unl-green-dark: #065F46;
+  --unl-green-light: #ECFDF5;
+  --unl-amber: #F59E0B;
+  --unl-amber-light: #FFFBEB;
+
+  /* Neutros y Tipografía */
+  --unl-neutral: #F8FAFC;
+  --unl-white: #FFFFFF;
+  --unl-text-primary: #1E293B;
   --unl-text-secondary: #475569;
-  --unl-text-muted: #64748b;
-  --unl-border: #e2e8f0;
+  --unl-text-muted: #64748B;
+  --unl-border: #E2E8F0;
+
+  /* Sombras y Radio */
   --unl-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
   --unl-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
   --unl-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
@@ -27,6 +34,17 @@
   --unl-radius-md: 8px;
   --unl-radius-lg: 12px;
   --unl-transition: 0.2s ease;
+
+  /* Sistema de Espaciado (base 4px) */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.25rem;  /* 20px */
+  --space-6: 1.5rem;   /* 24px */
+  --space-8: 2rem;     /* 32px */
+  --space-10: 2.5rem;  /* 40px */
+  --space-12: 3rem;    /* 48px */
 }
 
 /* Reset */
@@ -60,9 +78,9 @@ body {
   flex-direction: column;
 }
 
-/* Focus visible for accessibility */
+/* Focus visible for accessibility - WCAG 2.2 AA */
 :focus-visible {
-  outline: 3px solid var(--unl-blue);
+  outline: 2px solid var(--unl-blue);
   outline-offset: 2px;
 }
 

@@ -1,0 +1,96 @@
+/**
+ * Card Styles - UNL Design System
+ * Variantes: default, success, error, warning
+ */
+
+.card {
+  border-radius: var(--unl-radius-lg);
+  box-shadow: var(--unl-shadow-md);
+  transition: box-shadow var(--unl-transition), border-color var(--unl-transition);
+}
+
+/* ============================================
+   VARIANTES
+   ============================================ */
+
+/* Default - Blanca con borde neutro */
+.default {
+  background-color: var(--unl-white);
+  border: 1px solid var(--unl-border);
+}
+
+/* Success - Verde UNL */
+.success {
+  background: linear-gradient(135deg, var(--unl-green-light) 0%, #d1fae5 100%);
+  border: 2px solid var(--unl-green);
+}
+
+/* Error - Rojo UNL */
+.error {
+  background: linear-gradient(135deg, var(--unl-red-light) 0%, #fee2e2 100%);
+  border: 2px solid var(--unl-red);
+}
+
+/* Warning - Ámbar */
+.warning {
+  background: linear-gradient(135deg, var(--unl-amber-light) 0%, #fef3c7 100%);
+  border: 2px solid var(--unl-amber);
+}
+
+/* ============================================
+   PADDING
+   ============================================ */
+
+.paddingNone {
+  padding: 0;
+}
+
+.paddingSm {
+  padding: var(--space-3);
+}
+
+.paddingMd {
+  padding: var(--space-5);
+}
+
+.paddingLg {
+  padding: var(--space-6);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 640px) {
+  .card {
+    border-radius: var(--unl-radius-md);
+  }
+
+  .paddingMd {
+    padding: var(--space-4);
+  }
+
+  .paddingLg {
+    padding: var(--space-5);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}
+
+/* High contrast */
+@media (forced-colors: active) {
+  .default {
+    border: 1px solid;
+  }
+
+  .success,
+  .error,
+  .warning {
+    border: 2px solid;
+  }
+}

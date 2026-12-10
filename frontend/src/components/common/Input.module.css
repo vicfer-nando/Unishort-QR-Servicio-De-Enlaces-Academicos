@@ -1,0 +1,137 @@
+/**
+ * Input Styles - UNL Design System
+ * Estados: default, focus, error, disabled
+ */
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--unl-text-secondary);
+}
+
+.required {
+  color: var(--unl-red);
+  margin-left: 0.125rem;
+}
+
+.input {
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--unl-border);
+  border-radius: var(--unl-radius-md);
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--unl-text-primary);
+  background-color: var(--unl-white);
+  transition: border-color var(--unl-transition), box-shadow var(--unl-transition);
+  min-height: 48px;
+}
+
+/* Placeholder */
+.input::placeholder {
+  color: var(--unl-text-muted);
+  opacity: 1;
+}
+
+/* Focus */
+.input:focus {
+  outline: none;
+  border-color: var(--unl-blue);
+  box-shadow: 0 0 0 3px rgba(0, 76, 123, 0.15);
+}
+
+/* Error state */
+.hasError .input {
+  border-color: var(--unl-red);
+}
+
+.hasError .input:focus {
+  border-color: var(--unl-red);
+  box-shadow: 0 0 0 3px rgba(191, 8, 17, 0.15);
+}
+
+/* Disabled */
+.input:disabled {
+  background-color: var(--unl-neutral);
+  color: var(--unl-text-muted);
+  cursor: not-allowed;
+  border-color: var(--unl-border);
+}
+
+.input:disabled::placeholder {
+  color: var(--unl-text-muted);
+}
+
+/* Error text */
+.errorText {
+  font-size: 0.75rem;
+  color: var(--unl-red);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.errorText::before {
+  content: '✕';
+  font-size: 0.7rem;
+  font-weight: bold;
+}
+
+/* Hint */
+.hint {
+  margin: 0;
+  font-size: 0.7rem;
+  color: var(--unl-text-muted);
+  line-height: 1.4;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 640px) {
+  .input {
+    padding: 0.875rem 1rem;
+    font-size: 1rem; /* Previene zoom en iOS */
+    min-height: 52px;
+  }
+
+  .label {
+    font-size: 0.875rem;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .input {
+    transition: none;
+  }
+}
+
+/* High contrast */
+@media (forced-colors: active) {
+  .input {
+    border: 2px solid;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  .input:focus {
+    outline: 2px solid;
+    outline-offset: 2px;
+  }
+
+  .hasError .input {
+    border-color: #ff0000;
+  }
+
+  .errorText {
+    color: #ff0000;
+  }
+}

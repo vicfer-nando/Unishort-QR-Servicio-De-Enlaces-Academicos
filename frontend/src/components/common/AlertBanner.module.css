@@ -1,0 +1,222 @@
+/**
+ * AlertBanner Styles - UNL Design System
+ * Tokens semánticos: success, error, warning, info
+ */
+
+.banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--unl-radius-lg);
+  border: 2px solid;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Iconos */
+.iconWrapper {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.iconSuccess {
+  background-color: var(--unl-green);
+  color: white;
+}
+
+.iconError {
+  background-color: var(--unl-red);
+  color: white;
+}
+
+.iconWarning {
+  background-color: var(--unl-amber);
+  color: white;
+}
+
+.iconInfo {
+  background-color: var(--unl-blue);
+  color: white;
+}
+
+/* Contenido */
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  margin: 0 0 0.375rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.message {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.errorList {
+  margin: 0.75rem 0 0;
+  padding-left: 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.errorItem {
+  margin-bottom: 0.375rem;
+}
+
+.errorField {
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+/* Botón cerrar */
+.dismissButton {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  border-radius: var(--unl-radius-md);
+  color: inherit;
+  opacity: 0.7;
+  cursor: pointer;
+  transition: opacity 0.2s, background-color 0.2s;
+}
+
+.dismissButton:hover {
+  opacity: 1;
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.dismissButton:focus-visible {
+  outline: 3px solid var(--unl-blue);
+  outline-offset: 2px;
+  opacity: 1;
+}
+
+/* ============================================
+   VARIANTES SEMÁNTICAS
+   ============================================ */
+
+/* Success - Verde UNL */
+.success {
+  background: linear-gradient(135deg, var(--unl-green-light) 0%, #d1fae5 100%);
+  border-color: var(--unl-green);
+  color: var(--unl-green-dark);
+}
+
+.success .title {
+  color: var(--unl-green-dark);
+}
+
+.success .message {
+  color: var(--unl-green-dark);
+}
+
+/* Error - Rojo UNL */
+.error {
+  background: linear-gradient(135deg, var(--unl-red-light) 0%, #fee2e2 100%);
+  border-color: var(--unl-red);
+  color: var(--unl-red-dark);
+}
+
+.error .title {
+  color: var(--unl-red-dark);
+}
+
+.error .message {
+  color: var(--unl-red-dark);
+}
+
+/* Warning - Ámbar (validación local) */
+.warning {
+  background: linear-gradient(135deg, var(--unl-amber-light) 0%, #fef3c7 100%);
+  border-color: var(--unl-amber);
+  color: #92400e;
+}
+
+.warning .title {
+  color: #92400e;
+}
+
+.warning .message {
+  color: #78350f;
+}
+
+/* Info - Azul UNL */
+.info {
+  background: linear-gradient(135deg, var(--unl-blue-light) 0%, #bae6fd 100%);
+  border-color: var(--unl-blue);
+  color: var(--unl-blue-dark);
+}
+
+.info .title {
+  color: var(--unl-blue-dark);
+}
+
+.info .message {
+  color: var(--unl-blue-dark);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 640px) {
+  .banner {
+    padding: 1rem 1.25rem;
+    gap: 0.625rem;
+  }
+
+  .iconWrapper {
+    width: 36px;
+    height: 36px;
+    font-size: 1.1rem;
+  }
+
+  .title {
+    font-size: 1rem;
+  }
+
+  .message {
+    font-size: 0.9rem;
+  }
+
+  .errorList {
+    font-size: 0.8rem;
+    padding-left: 1rem;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .banner {
+    animation: none;
+  }
+}
